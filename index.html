@@ -36,16 +36,30 @@
         <div>
             <table class="table table-light table-striped table-hover" id="table_int">
             </table>
-        </div>
         <script language="javascript" type="text/javascript">
+        // JSONP方式に変更
             $(document).ready(function () {
                 $.getJSON($("meta[name=bmstable]").attr("content"), function (header) {
-                    $.getJSON(header.data_url, function (information) {
-                        makeBMSTable(information, header.symbol);
-                    });
+                $.ajax({
+                url: header.data_url,
+                dataType: "jsonp",
+                jsonp: "callback",
+                jsonpCallback: "bmsDataCallback",
+                success: function (information) {
+                    makeBMSTable(information, header.symbol);
+                },
+                    error: function (xhr, status, error) {
+                        console.error("BMSデータ取得失敗");
+                        console.error("status:", status);
+                        console.error("error:", error);
+                        console.error("response:", xhr);
+                        console.trace();
+                    }
                 });
             });
+        });
 
+            
             function makeBMSTable(info, mark) {
                 var x = "";
                 var ev = "";
