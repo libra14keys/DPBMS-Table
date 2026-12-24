@@ -38,14 +38,12 @@
             </table>
         </div>
         <script language="javascript" type="text/javascript">
-        // JSONP方式に変更
+        // データは普通のJSONで読み込む
             $(document).ready(function () {
                 $.getJSON($("meta[name=bmstable]").attr("content"), function (header) {
                 $.ajax({
                 url: header.data_url,
-                dataType: "jsonp",
-                jsonp: "callback",
-                jsonpCallback: "bmsDataCallback",
+                dataType: "json",
                 success: function (information) {
                     makeBMSTable(information, header.symbol);
                 },
